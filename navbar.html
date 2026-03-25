@@ -1,0 +1,208 @@
+<div class="header_navbar">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <nav class="navbar navbar-expand-lg">
+                    <a class="navbar-brand" href="/index.php">
+                        <img src="assets/images/Dreamscap_Logo.png" alt="Logo">
+                    </a>
+
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+                        <span class="toggler-icon"></span>
+                        <span class="toggler-icon"></span>
+                        <span class="toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent">
+                        <ul id="nav" class="navbar-nav ml-auto">
+
+                            <li class="nav-item">
+                                <a href="/index.php">Home</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="/About.php">About</a>
+                            </li>
+
+                            <!-- ✅ SERVICES DROPDOWN -->
+                            <li class="nav-item dropdown">
+                                <a href="javascript:void(0);" class="services-toggle">
+                                    Services <span class="caret">▼</span>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#services">International Package</a></li>
+                                    <li><a href="#services">Domestic Package</a></li>
+                                    <li><a href="#services">Visas</a></li>
+                                    <li><a href="#services">Domestic/International Flights</a></li>
+                                    <li><a href="#services">Custom trips</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="/packages.php">Packages</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a href="/blog.php">Blogs</a>
+                            </li>
+                             <li class="nav-item">
+                                <a href="/kailash_mansarovar_yatra.php">Kailash Mansarovar yatra</a>
+                            </li>
+                             <li class="nav-item">
+                                <a href="/reviews.php">Reviews</a>
+                            </li>
+                            
+
+                            <li class="nav-item">
+                                <a href="/contact.php">Contact</a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+  /* Prevent dropdown clipping */
+  .navbar-nav .nav-item a {
+    white-space: nowrap;
+    padding: 8px 12px;
+}
+
+.navbar,
+.navbar-collapse,
+.sub-menu-bar {
+    overflow: visible !important;
+}
+
+/* Base link */
+.navbar-nav a {
+    color: white;
+}
+
+/* Active underline */
+.navbar-nav a.active {
+    border-bottom: 2px solid #EEC41E;
+    color: #EEC41E !important;
+}
+
+/* Remove hover underline */
+.navbar-nav a:hover {
+    border-bottom: none !important;
+    text-decoration: none !important;
+}
+
+/* Dropdown setup */
+.nav-item.dropdown {
+    position: relative;
+}
+
+/* Hidden by default */
+.nav-item.dropdown .dropdown-menu {
+    position: absolute;
+    top: 120%;
+    left: 0;
+    background: #ffffff;
+    min-width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s ease;
+    z-index: 9999;
+}
+
+/* Show on hover */
+.nav-item.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Dropdown items */
+.dropdown-menu li {
+    list-style: none;
+}
+
+.dropdown-menu li a {
+    display: block;
+    color: #2c3e50 !important;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.dropdown-menu li a:hover {
+    background: #EEC41E;
+    color: #fff !important;
+}
+
+/* Caret */
+.caret {
+    font-size: 12px;
+    margin-left: 6px;
+}
+
+/* Mobile fix */
+@media (max-width: 991px) {
+    .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        background: transparent;
+        padding-left: 15px;
+    }
+
+    .dropdown-menu li a {
+        color: #333 !important;
+    }
+}
+
+@media (max-width: 991px) {
+    .dropdown-menu {
+        display: none !important;
+    }
+
+    .dropdown-menu.show {
+        display: block !important;
+    }
+}
+
+ /* FORCE dropdown to work (override Bootstrap) */
+.nav-item.dropdown:hover > .dropdown-menu {
+    display: block !important;
+}
+
+/* Ensure it's visible */
+.nav-item.dropdown .dropdown-menu {
+    display: block;
+}
+
+</style>
+<!-- Active Menu Fix Script -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const links = document.querySelectorAll(".navbar-nav a");
+    const currentPage = window.location.pathname.split("/").pop() || "index.php";
+
+    links.forEach(link => {
+        const linkPage = link.getAttribute("href").split("/").pop();
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+    });
+});
+</script>
+<script>
+document.querySelector(".services-toggle").addEventListener("click", function(e){
+    if (window.innerWidth <= 991) {
+        e.preventDefault();
+        this.nextElementSibling.classList.toggle("show");
+    }
+});
+</script>
+
+
